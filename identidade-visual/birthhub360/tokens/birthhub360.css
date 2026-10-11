@@ -1,63 +1,63 @@
 /**
- * Birth Hub 360º — tokens de marca (fonte de verdade cromática)
+ * Birth Hub 360º — Tokens Oficiais de Marca & Identidade Visual
  *
- * Extraídos do brand book "Birth Hub 360 Brand Book Cinematic" (V2.0, edição
- * reformulada), páginas 07 (Color Palette) e 08 (Sistema Cromático 360º).
+ * Paleta Oficial Neon:
+ * Azul Neon:    #00D4FF
+ * Rosa Neon:    #FF2D9B
+ * Dourado Neon: #FFC107
+ * Preto Neon:   #0D0D0D (Fundo Dark Mode)
+ * Fundo Cards:  #14141A (Superfícies Dark Mode)
+ * Branco Neon:  #F8F9FF (Textos em Fundo Escuro)
+ * Bordas Glow:  rgba(0, 212, 255, 0.22)
  *
- * Estes tokens descrevem a MARCA. Os tokens de PRODUTO (--bg, --surface, --ink,
- * --brand …) vivem em `src/styles/globals.css` e consomem os valores daqui — não
- * duplique um hex de marca direto num componente.
+ * Tipografia Oficial com Toque Arredondado:
+ * - Sora: Títulos, Heros, Ações e Display (--bh-font-display)
+ * - Inter: Interface, Menus, Formulários, Tabelas e Corpo com glifos arredondados (--bh-font-sans)
+ * - IBM Plex Mono: Dados, Código, KPIs e Métricas (--bh-font-mono)
  */
 :root {
-  /* --- Paleta oficial (brand book, p. 07) ------------------------------- */
-  /* Obsidian Black — profundidade. Base institucional escura. */
-  --bh-obsidian: #0b132b;
-  /* Midnight — fundo de página do brand book, um degrau abaixo do Obsidian.
-     Usado como --bg do tema escuro do produto. */
-  --bh-midnight: #08090f;
-  /* Deep Iris — inteligência em movimento. Cor de apoio da órbita. */
-  --bh-iris: #5b21b6;
-  /* Antique Gold — valor, foco e assinatura. Cor primária de marca. */
-  --bh-gold: #d4af37;
-  /* Snow White — respiro. Texto sobre superfícies escuras. */
-  --bh-snow: #f8fafc;
+  /* Cores Neon Canônicas */
+  --bh-neon-blue: #00d4ff;
+  --bh-neon-pink: #ff2d9b;
+  --bh-neon-gold: #ffc107;
+  --bh-neon-black: #0d0d0d;
+  --bh-neon-card: #14141a;
+  --bh-neon-white: #f8f9ff;
+  --bh-neon-border: rgba(0, 212, 255, 0.22);
 
-  /* --- Extensões do sistema (brand book, p. 08 "Sistema Cromático 360º") -- */
-  /* Terceira cor da órbita: no brand book é `oklch(52% 0.19 255)`. Convertida
-     para sRGB aqui porque os assets de marca (SVG, e-mail, material impresso)
-     precisam de um hex — o produto pode voltar a usar oklch onde quiser. */
-  --bh-blue: #0065d2;
-  /* Rampa metálica do logotipo: linear-gradient(180deg, …) do wordmark. */
-  --bh-gold-light: #f7e9b8;
-  --bh-gold-deep: #8c6d1f;
-  --bh-gold-soft: #ebd689;
-  /* Superfície clara institucional (páginas claras do brand book). */
-  --bh-parchment: #e9e4d9;
+  /* Aliases de Marca */
+  --bh-brand: var(--bh-neon-blue);
+  --bh-brand-2: var(--bh-neon-pink);
+  --bh-gold: var(--bh-neon-gold);
+  --bh-midnight: var(--bh-neon-black);
+  --bh-snow: var(--bh-neon-white);
 
-  /* --- Gradiente 360º ---------------------------------------------------- */
-  /* "O gradiente é movimento, não decoração." Um gradiente dominante por
-     composição; base sempre Obsidian ou Snow White. */
-  --bh-orbit: conic-gradient(
-    from 0deg,
-    var(--bh-gold),
-    var(--bh-iris),
-    var(--bh-blue),
-    var(--bh-gold)
-  );
-  --bh-gold-metal: linear-gradient(
-    180deg,
-    var(--bh-gold-light) 0%,
-    var(--bh-gold) 42%,
-    var(--bh-gold-deep) 68%,
-    var(--bh-gold-soft) 100%
-  );
+  /* Semânticas */
+  --bh-ok: #22c55e;
+  --bh-warn: #ffc107;
+  --bh-critical: #ef4444;
+  --bh-info: #3b82f6;
+  --bh-iris: #8b7dff;
 
-  /* --- Tipografia (brand book, p. 06) ------------------------------------ */
-  /* Bodoni Moda: headlines, títulos institucionais, branding.
-     Inter: Produto/Interface, menus, dashboards (Alta legibilidade).
-     JetBrains Mono: Dados, KPIs, precisão estrutural e tabular.
-     Playfair Display italic: exclusivamente o "B" do emblema. */
-  --bh-font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
-  --bh-font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --bh-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Gradientes */
+  --bh-grad-brand: linear-gradient(135deg, #00d4ff 0%, #ff2d9b 50%, #ffc107 100%);
+  --bh-grad-cta: linear-gradient(135deg, #ff2d9b 0%, #00d4ff 100%);
+  --bh-grad-vancouver: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 50%, #8b5cf6 100%);
+  --bh-orbit: conic-gradient(from 0deg, #ffc107, #ff2d9b, #00d4ff, #ffc107);
+
+  /* Tipografia Oficial — Fontes Exclusivas */
+  --bh-font-display: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bh-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bh-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Toque Arredondado (Features & Espaçamento) */
+  --bh-font-features-rounded: "cv05", "cv11", "ss01";
+  --bh-tracking-rounded: -0.012em;
+  --bh-tracking-display: -0.02em;
+
+  /* Geometria Suavizada / Raios Arredondados */
+  --bh-radius-control: 12px;
+  --bh-radius-card: 16px;
+  --bh-radius-modal: 20px;
+  --bh-radius-pill: 9999px;
 }

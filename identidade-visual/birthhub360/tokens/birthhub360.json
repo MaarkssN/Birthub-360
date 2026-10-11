@@ -1,24 +1,68 @@
 {
-  "name": "Birth Hub 360º",
+  "name": "Birth Hub 360°",
   "tagline": "Sistema Operacional de Revenue Intelligence",
-  "source": "Birth Hub 360 Brand System Blueprint",
+  "version": "3.0.0",
+  "source": "Manual Oficial de Identidade Visual Birth Hub 360°",
   "colors": {
-    "obsidian": "#0B132B",
-    "midnight": "#08090F",
-    "iris": "#5B21B6",
-    "gold": "#D4AF37",
-    "snow": "#F8FAFC",
-    "blue": "#0065D2",
-    "goldLight": "#F7E9B8",
-    "goldDeep": "#8C6D1F",
-    "goldSoft": "#EBD689",
-    "parchment": "#E9E4D9"
+    "neonBlue": "#00D4FF",
+    "neonPink": "#FF2D9B",
+    "neonGold": "#FFC107",
+    "neonBlack": "#0D0D0D",
+    "neonCard": "#14141A",
+    "neonWhite": "#F8F9FF",
+    "neonBorder": "rgba(0, 212, 255, 0.22)",
+    "lightBg": "#F8FAFC",
+    "lightSurface": "#FFFFFF",
+    "lightSurfaceSubtle": "#F1F5F9",
+    "lightInk": "#0B132B",
+    "lightInkMuted": "#475569",
+    "semantics": {
+      "ok": "#22C55E",
+      "warn": "#FFC107",
+      "critical": "#EF4444",
+      "info": "#3B82F6",
+      "iris": "#8B7DFF"
+    },
+    "coolorsNavigation": {
+      "yellow": "#FFC107",
+      "orange": "#FF6B35",
+      "pink": "#FF2D9B",
+      "purple": "#8B7DFF",
+      "blue": "#00D4FF",
+      "green": "#4ADE80",
+      "violet": "#C4B5FD",
+      "teal": "#2DD4BF",
+      "slate": "#94A3B8"
+    }
   },
   "typography": {
-    "display": "Bodoni Moda",
-    "sans": "Inter",
-    "mono": "JetBrains Mono",
-    "emblem": "Playfair Display (italic 800, vetorizada nos SVGs)"
+    "display": "Sora",
+    "interface": "Inter",
+    "mono": "IBM Plex Mono",
+    "styling": {
+      "roundedTouch": true,
+      "features": {
+        "inter": "\"cv05\", \"cv11\", \"ss01\"",
+        "trackingBody": "-0.012em",
+        "trackingHeadings": "-0.02em"
+      },
+      "weights": {
+        "sora": [400, 600, 700, 800],
+        "inter": [400, 500, 600, 700],
+        "ibmPlexMono": [400, 500, 600, 700]
+      }
+    }
   },
-  "values": ["Data Flow", "AI Orchestration", "Command Center", "Revenue Intelligence"]
+  "radii": {
+    "control": "12px",
+    "card": "16px",
+    "modal": "20px",
+    "pill": "9999px"
+  },
+  "gradients": {
+    "brand": "linear-gradient(135deg, #00D4FF 0%, #FF2D9B 50%, #FFC107 100%)",
+    "cta": "linear-gradient(135deg, #FF2D9B 0%, #00D4FF 100%)",
+    "vancouver": "linear-gradient(135deg, #0EA5E9 0%, #3B82F6 50%, #8B5CF6 100%)",
+    "orbit": "conic-gradient(from 0deg, #FFC107, #FF2D9B, #00D4FF, #FFC107)"
+  }
 }

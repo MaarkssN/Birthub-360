@@ -1,34 +1,55 @@
 /**
- * Birth Hub 360º — tokens de marca em TypeScript.
- *
- * Espelho de `birthhub360.css` / `birthhub360.json` para consumo em código que
- * precisa do valor bruto (geração de SVG, e-mail transacional, canvas, PDF).
- * Em componentes React use os tokens de produto (`bg-brand`, `text-ink` …) de
- * `src/styles/globals.css` — não importe hex daqui para estilizar UI.
+ * Birth Hub 360° — Constantes e Tipos de Tokens de Identidade Visual
  */
-export const BIRTHHUB_COLORS = {
-  /** Profundidade. Base institucional escura. */
-  obsidian: '#0B132B',
-  /** Fundo de página do brand book, um degrau abaixo do Obsidian. */
-  midnight: '#08090F',
-  /** Inteligência em movimento. Cor de apoio da órbita. */
-  iris: '#5B21B6',
-  /** Valor, foco e assinatura. Cor primária de marca. */
-  gold: '#D4AF37',
-  /** Respiro. Texto sobre superfícies escuras. */
-  snow: '#F8FAFC',
-  /** Terceira cor da órbita (`oklch(52% 0.19 255)` convertida para sRGB). */
-  blue: '#0065D2',
-  goldLight: '#F7E9B8',
-  goldDeep: '#8C6D1F',
-  goldSoft: '#EBD689',
-  /** Superfície clara institucional (páginas claras do brand book). */
-  parchment: '#E9E4D9',
+export const BH_COLORS = {
+  neonBlue: '#00D4FF',
+  neonPink: '#FF2D9B',
+  neonGold: '#FFC107',
+  neonBlack: '#0D0D0D',
+  neonCard: '#14141A',
+  neonWhite: '#F8F9FF',
+  neonBorder: 'rgba(0, 212, 255, 0.22)',
+  lightBg: '#F8FAFC',
+  lightSurface: '#FFFFFF',
+  lightSurfaceSubtle: '#F1F5F9',
+  lightInk: '#0B132B',
+  lightInkMuted: '#475569',
+  semantics: {
+    ok: '#22C55E',
+    warn: '#FFC107',
+    critical: '#EF4444',
+    info: '#3B82F6',
+    iris: '#8B7DFF',
+  },
+  coolors: {
+    yellow: '#FFC107',
+    orange: '#FF6B35',
+    pink: '#FF2D9B',
+    purple: '#8B7DFF',
+    blue: '#00D4FF',
+    green: '#4ADE80',
+    violet: '#C4B5FD',
+    teal: '#2DD4BF',
+    slate: '#94A3B8',
+  },
 } as const;
 
-export const BIRTHHUB_FONTS = {
-  display: '"Bodoni Moda", Georgia, "Times New Roman", serif',
-  sans: '"Inter", ui-sans-serif, system-ui, sans-serif',
+export const BH_FONTS = {
+  display: 'Sora',
+  sans: 'Inter',
+  mono: 'IBM Plex Mono',
 } as const;
 
-export type BirthHubColor = keyof typeof BIRTHHUB_COLORS;
+export const BH_RADII = {
+  control: '12px',
+  card: '16px',
+  modal: '20px',
+  pill: '9999px',
+} as const;
+
+export const BH_GRADIENTS = {
+  brand: 'linear-gradient(135deg, #00D4FF 0%, #FF2D9B 50%, #FFC107 100%)',
+  cta: 'linear-gradient(135deg, #FF2D9B 0%, #00D4FF 100%)',
+  vancouver: 'linear-gradient(135deg, #0EA5E9 0%, #3B82F6 50%, #8B5CF6 100%)',
+  orbit: 'conic-gradient(from 0deg, #FFC107, #FF2D9B, #00D4FF, #FFC107)',
+} as const;
