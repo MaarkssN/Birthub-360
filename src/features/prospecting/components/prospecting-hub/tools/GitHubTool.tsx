@@ -74,14 +74,17 @@ export function GitHubTool(_props: { configured: boolean }) {
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-8">
-      <div className="xl:col-span-4 bg-surface p-6 rounded-2xl border border-line shadow-sm space-y-4">
+      <div
+        data-accent="blue"
+        className="bh-platform-card xl:col-span-4 bg-surface p-6 rounded-2xl border border-line shadow-sm space-y-4"
+      >
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center text-brand">
             <Github size={18} />
           </div>
           <h2 className="font-black text-lg text-ink">GitHub</h2>
         </div>
-        <p className="text-xs text-ink-2">
+        <p className="text-sm leading-[1.7] text-ink-2">
           Busca organizações públicas no GitHub — sinal de maturidade técnica de uma empresa-alvo
           (site institucional, repositórios públicos). Gratuita, sem chave de API.
         </p>
@@ -97,7 +100,7 @@ export function GitHubTool(_props: { configured: boolean }) {
             id="gh-query"
             type="text"
             placeholder="Ex: nubank, birthhub360..."
-            className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+            className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
@@ -108,7 +111,7 @@ export function GitHubTool(_props: { configured: boolean }) {
           type="button"
           onClick={handleSearch}
           disabled={isSearching}
-          className="w-full bg-brand-active text-on-brand py-3.5 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
+          className="bh-official-control w-full bg-brand-active text-on-brand py-3.5 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
         >
           {isSearching ? (
             <>
@@ -141,7 +144,8 @@ export function GitHubTool(_props: { configured: boolean }) {
           return (
             <div
               key={org.login}
-              className="bg-surface p-5 rounded-2xl border border-line shadow-sm flex flex-wrap items-center gap-x-4 gap-y-2"
+              data-accent="blue"
+              className="bh-platform-card bg-surface p-5 rounded-2xl border border-line shadow-sm flex flex-wrap items-center gap-x-4 gap-y-2"
             >
               <img
                 src={org.avatarUrl}
@@ -171,7 +175,7 @@ export function GitHubTool(_props: { configured: boolean }) {
                     type="button"
                     onClick={() => promoteOrg(org)}
                     disabled={promotingKey === org.login}
-                    className="bg-brand-active text-on-brand px-4 py-2 rounded-xl font-bold text-xs hover:brightness-110 transition-colors flex items-center gap-2 disabled:opacity-60"
+                    className="bh-official-control bg-brand-active text-on-brand px-4 py-2 rounded-xl font-bold text-xs hover:brightness-110 transition-colors flex items-center gap-2 disabled:opacity-60"
                   >
                     {promotingKey === org.login ? (
                       <Loader2 className="animate-spin" size={13} />

@@ -27,7 +27,10 @@ export function CnpjSearchPanel({
 }) {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-8">
-      <div className="xl:col-span-4 bg-surface p-6 sm:p-8 rounded-2xl border border-line shadow-sm">
+      <div
+        data-accent="cyan"
+        className="bh-platform-card xl:col-span-4 bg-surface p-6 sm:p-8 rounded-2xl border border-line shadow-sm"
+      >
         <div className="flex items-center gap-2 mb-6">
           <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center text-brand-ink dark:text-brand">
             <Landmark size={18} />
@@ -45,7 +48,7 @@ export function CnpjSearchPanel({
         </label>
         <input
           id="cnpj-search-input"
-          className="w-full p-3 bg-surface-2 rounded-[2rem] border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink mb-4"
+          className="bh-official-control w-full p-3 bg-surface-2 rounded-control border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink mb-4"
           value={cnpjInput}
           placeholder="Ex: 19.131.243/0001-97 ou Nubank"
           onChange={(e) => setCnpjInput(e.target.value)}
@@ -56,7 +59,7 @@ export function CnpjSearchPanel({
             type="button"
             onClick={onLookup}
             disabled={cnpjLoading || !cnpjInput}
-            className="w-full bg-brand-active text-on-brand py-3.5 rounded-[2rem] font-bold hover:brightness-110 disabled:opacity-50 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
+            className="bh-official-control w-full bg-[var(--color-interactive-primary)] text-on-brand hover:bg-[var(--color-interactive-hover)] py-3.5 rounded-control font-bold hover:brightness-110 disabled:opacity-50 transition-colors flex items-center justify-center gap-2 shadow-card"
           >
             {cnpjLoading ? <Loader2 className="animate-spin" size={18} /> : <Search size={18} />}
             {cnpjLoading ? '⏳ Consultando...' : '🔎 Consultar CNPJ'}
@@ -66,14 +69,14 @@ export function CnpjSearchPanel({
             <button
               type="button"
               onClick={() => onSearchWebInstead(cnpjInput)}
-              className="w-full bg-surface-2 text-ink py-3.5 rounded-[2rem] font-bold hover:bg-obsidian hover:text-[#F8F9FF] disabled:opacity-50 transition-colors flex items-center justify-center gap-2 mt-2"
+              className="bh-official-control w-full bg-surface-2 text-ink py-3.5 rounded-control font-bold hover:bg-[var(--color-surface-hover)] hover:text-ink disabled:opacity-50 transition-colors flex items-center justify-center gap-2 mt-2"
             >
               ✨ Buscar &quot;{cnpjInput}&quot; na web (Radar)
             </button>
           )}
         </div>
         {cnpjError && (
-          <div className="mt-4 p-3 bg-danger/10 border border-danger/30 rounded-[2rem] text-xs text-danger-active dark:text-danger flex items-start gap-2">
+          <div className="mt-4 p-3 bg-danger/10 border border-danger/30 rounded-control text-xs text-danger-active dark:text-danger flex items-start gap-2">
             <AlertTriangle size={14} className="mt-0.5 shrink-0" /> {cnpjError}
           </div>
         )}

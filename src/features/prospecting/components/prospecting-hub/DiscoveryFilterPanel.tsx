@@ -86,8 +86,10 @@ export function DiscoveryFilterPanel({
   };
 
   return (
-    <div className="xl:col-span-4 bg-surface p-6 sm:p-8 rounded-2xl border border-line shadow-sm relative overflow-hidden flex flex-col h-full xl:max-h-[900px]">
-      <div className="absolute top-0 right-0 w-40 h-40 bg-brand opacity-5 transform rotate-45 translate-x-20 -translate-y-20" />
+    <div
+      data-accent="cyan"
+      className="bh-platform-card xl:col-span-4 bg-surface p-6 sm:p-8 rounded-2xl border border-line shadow-sm relative overflow-hidden flex flex-col h-full xl:max-h-[900px]"
+    >
       <div className="flex items-center gap-2 mb-6 relative z-10">
         <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center text-brand-ink dark:text-brand">
           <Database size={18} />
@@ -116,7 +118,7 @@ export function DiscoveryFilterPanel({
               type="text"
               list="discovery-segmento-suggestions"
               placeholder="Ex: mercado, academia, matadouro... (em branco = todos)"
-              className="w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink placeholder-ink-2"
+              className="bh-official-control w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink placeholder-ink-2"
               value={criteria.segmento || ''}
               onChange={(e) => setCriteria({ ...criteria, segmento: e.target.value })}
             />
@@ -139,7 +141,7 @@ export function DiscoveryFilterPanel({
               </label>
               <select
                 id="discovery-porte"
-                className="w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                className="bh-official-control w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
                 value={criteria.porte || ''}
                 onChange={(e) => setCriteria({ ...criteria, porte: e.target.value || undefined })}
               >
@@ -162,7 +164,7 @@ export function DiscoveryFilterPanel({
               </label>
               <select
                 id="discovery-estado"
-                className="w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                className="bh-official-control w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
                 value={criteria.estado || ''}
                 onChange={(e) => {
                   const estado = e.target.value;
@@ -193,7 +195,7 @@ export function DiscoveryFilterPanel({
               {cities.length > 0 ? (
                 <select
                   id="discovery-cidade"
-                  className="w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                  className="bh-official-control w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
                   value={criteria.cidade || ''}
                   onChange={(e) => {
                     const cidade = e.target.value;
@@ -220,7 +222,7 @@ export function DiscoveryFilterPanel({
                   id="discovery-cidade"
                   type="text"
                   placeholder="Selecione um estado..."
-                  className="w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink placeholder-ink-2"
+                  className="bh-official-control w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink placeholder-ink-2"
                   value={criteria.cidade || ''}
                   onChange={(e) => {
                     const cidade = e.target.value;
@@ -254,7 +256,7 @@ export function DiscoveryFilterPanel({
               onChange={(e) =>
                 setCriteria({ ...criteria, palavrasChave: e.target.value || undefined })
               }
-              className="w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+              className="bh-official-control w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
             />
             <p className="text-[10px] text-ink-2 mt-1">
               Separadas por vírgula — somam ao segmento na busca da Apollo.
@@ -280,7 +282,7 @@ export function DiscoveryFilterPanel({
                     faturamentoMin: e.target.value ? Number(e.target.value) : undefined,
                   })
                 }
-                className="w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                className="bh-official-control w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
               />
               <input
                 type="number"
@@ -292,7 +294,7 @@ export function DiscoveryFilterPanel({
                     faturamentoMax: e.target.value ? Number(e.target.value) : undefined,
                   })
                 }
-                className="w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                className="bh-official-control w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
               />
             </div>
           </div>
@@ -316,7 +318,7 @@ export function DiscoveryFilterPanel({
                     faturamentoMensalMin: e.target.value ? Number(e.target.value) : undefined,
                   })
                 }
-                className="w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                className="bh-official-control w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
               />
               <input
                 type="number"
@@ -328,7 +330,7 @@ export function DiscoveryFilterPanel({
                     faturamentoMensalMax: e.target.value ? Number(e.target.value) : undefined,
                   })
                 }
-                className="w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                className="bh-official-control w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
               />
             </div>
             <p className="text-[10px] text-ink-2 mt-1">
@@ -346,7 +348,7 @@ export function DiscoveryFilterPanel({
             <textarea
               id="discovery-icp-detalhe"
               placeholder="Ex: sofrem com roubo de carga, frota própria..."
-              className="w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink placeholder-ink-2 resize-none"
+              className="bh-official-control w-full p-3 bg-surface rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink placeholder-ink-2 resize-none"
               rows={2}
               value={criteria.icp || ''}
               onChange={(e) => setCriteria({ ...criteria, icp: e.target.value })}
@@ -367,7 +369,7 @@ export function DiscoveryFilterPanel({
                   type="button"
                   title={persona.nivel}
                   onClick={() => addPersonaSuggestion(persona)}
-                  className="px-2 py-1 rounded-md text-[11px] font-medium border border-line bg-surface text-ink-2 hover:border-brand/40 hover:text-brand transition-colors"
+                  className="bh-official-control px-2 py-1 rounded-md text-[11px] font-medium border border-line bg-surface text-ink-2 hover:border-brand/40 hover:text-brand transition-colors"
                 >
                   + {persona.label}
                 </button>
@@ -392,13 +394,13 @@ export function DiscoveryFilterPanel({
                     placeholder="Ex: Diretor de Logística"
                     value={cargo}
                     onChange={(e) => updateCargoRow(index, e.target.value)}
-                    className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink placeholder-ink-2"
+                    className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink placeholder-ink-2"
                   />
                   <button
                     type="button"
                     onClick={() => removeCargoRow(index)}
                     aria-label={`Remover cargo ${index + 1}`}
-                    className="shrink-0 w-11 flex items-center justify-center rounded-xl border border-line text-ink-2 hover:border-danger/50 hover:text-danger-active dark:hover:text-danger transition-colors"
+                    className="bh-official-control shrink-0 w-11 flex items-center justify-center rounded-xl border border-line text-ink-2 hover:border-danger/50 hover:text-danger-active dark:hover:text-danger transition-colors"
                   >
                     <X size={16} />
                   </button>
@@ -409,7 +411,7 @@ export function DiscoveryFilterPanel({
             <button
               type="button"
               onClick={addCargoRow}
-              className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-dashed border-line text-xs font-bold text-ink-2 hover:border-brand/40 hover:text-brand transition-colors"
+              className="bh-official-control w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-dashed border-line text-xs font-bold text-ink-2 hover:border-brand/40 hover:text-brand transition-colors"
             >
               <Plus size={14} /> Adicionar cargo
             </button>
@@ -445,7 +447,7 @@ export function DiscoveryFilterPanel({
                 setCriteria({ ...criteria, nomeEmpresa: e.target.value || undefined })
               }
               onKeyDown={(e) => e.key === 'Enter' && onDiscover()}
-              className="w-full py-3 pl-9 pr-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+              className="bh-official-control w-full py-3 pl-9 pr-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
             />
           </div>
           <p className="text-[10px] text-ink-2 mt-1">
@@ -468,7 +470,7 @@ export function DiscoveryFilterPanel({
               id="turbo-ai-mode"
               value={aiMode}
               onChange={(e) => setAiMode(e.target.value as typeof aiMode)}
-              className="w-full p-3 rounded-xl bg-surface border border-line text-ink"
+              className="bh-official-control w-full p-3 rounded-xl bg-surface border border-line text-ink"
             >
               <option value="automatic">Automático</option>
               <option value="groq">Groq</option>
@@ -482,7 +484,7 @@ export function DiscoveryFilterPanel({
             value={aiModel}
             onChange={setAiModel}
           />
-          <p className="text-xs text-ink-2">
+          <p className="text-sm leading-[1.7] text-ink-2">
             Deixe vazio para seleção automática. O modelo precisa estar disponível no provedor; Groq
             exige preço cadastrado. Consulte os modelos em Central de provedores → Testar conexões
             autorizadas.
@@ -507,7 +509,7 @@ export function DiscoveryFilterPanel({
               isSearching
             }
             onClick={() => onInterpret(query, aiMode, aiModel.trim() || undefined)}
-            className="w-full p-3 rounded-xl border border-line text-sm text-ink disabled:opacity-50"
+            className="bh-official-control w-full p-3 rounded-xl border border-line text-sm text-ink disabled:opacity-50"
           >
             {isInterpreting ? 'Interpretando...' : 'Interpretar e preencher filtros'}
           </button>
@@ -516,7 +518,7 @@ export function DiscoveryFilterPanel({
               {interpretationMessage}
             </p>
           )}
-          <p className="text-xs text-ink-2">
+          <p className="text-sm leading-[1.7] text-ink-2">
             Confira os filtros preenchidos antes de pesquisar. A IA interpreta a solicitação; dados
             empresariais vêm das fontes consultadas.
           </p>
@@ -534,7 +536,7 @@ export function DiscoveryFilterPanel({
                   modoPesquisa: e.target.value as ProspectCriteria['modoPesquisa'],
                 })
               }
-              className="w-full p-3 rounded-xl bg-surface border border-line text-ink"
+              className="bh-official-control w-full p-3 rounded-xl bg-surface border border-line text-ink"
             >
               <option value="economico">Econômico</option>
               <option value="equilibrado">Equilibrado</option>
@@ -549,14 +551,14 @@ export function DiscoveryFilterPanel({
             />
             Autorizar provedores que podem consumir créditos, dentro dos limites configurados.
           </label>
-          <p className="text-xs text-ink-2">
+          <p className="bh-official-control text-sm leading-[1.7] text-ink-2">
             Sem autorização, operações pagas não são executadas. O modo não garante gratuidade ou
             completude. Os resultados são ampliados pela próxima página, respeitando cotas.
           </p>
         </fieldset>
         <button
           type="button"
-          className="py-2 text-xs text-ink-2 underline"
+          className="bh-official-control py-2 text-xs text-ink-2 underline"
           disabled={isSearching}
           onClick={() =>
             setCriteria({
@@ -574,7 +576,7 @@ export function DiscoveryFilterPanel({
           type="button"
           aria-expanded={showAdvanced}
           onClick={() => setShowAdvanced((v) => !v)}
-          className="flex items-center justify-between w-full text-[10px] tracking-wider font-bold uppercase text-ink-2 hover:text-brand transition-colors pt-2"
+          className="bh-official-control flex items-center justify-between w-full text-[10px] tracking-wider font-bold uppercase text-ink-2 hover:text-brand transition-colors pt-2"
         >
           <span className="flex items-center gap-1.5">
             <SlidersHorizontal size={12} /> Filtros Avançados (Apollo.io)
@@ -648,7 +650,7 @@ export function DiscoveryFilterPanel({
               <summary className="cursor-pointer py-2 text-sm font-semibold text-ink">
                 Pesos do score ICP
               </summary>
-              <p className="text-xs text-ink-2">
+              <p className="text-sm leading-[1.7] text-ink-2">
                 Pesos relativos entre os critérios efetivamente avaliados. Dados não confirmados
                 recebem zero pontos.
               </p>
@@ -681,7 +683,7 @@ export function DiscoveryFilterPanel({
                 />
               ))}
             </details>
-            <p className="text-xs text-ink-2">
+            <p className="text-sm leading-[1.7] text-ink-2">
               Filtros Apollo dependem das permissões do plano. Filtros brasileiros são avaliados
               pelas fontes cadastrais, não enviados ao Apollo.
             </p>
@@ -704,7 +706,7 @@ export function DiscoveryFilterPanel({
                       anoFundacaoMin: e.target.value ? Number(e.target.value) : undefined,
                     })
                   }
-                  className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                  className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
                 />
                 <input
                   aria-label="Ano máximo de fundação"
@@ -717,7 +719,7 @@ export function DiscoveryFilterPanel({
                       anoFundacaoMax: e.target.value ? Number(e.target.value) : undefined,
                     })
                   }
-                  className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                  className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
                 />
               </div>
               <p className="text-[10px] text-ink-2 mt-1">
@@ -760,7 +762,7 @@ export function DiscoveryFilterPanel({
                           tecnologias: next.length ? next.join(',') : undefined,
                         });
                       }}
-                      className={`px-2 py-1 rounded-md text-[11px] font-medium border transition-colors ${selected ? 'bg-brand-active border-brand-active text-on-brand' : 'bg-surface border-line text-ink-2 hover:border-brand/40'}`}
+                      className={`bh-official-control px-2 py-1 rounded-md text-[11px] font-medium border transition-colors ${selected ? 'bg-brand-active border-brand-active text-on-brand' : 'bg-surface border-line text-ink-2 hover:border-brand/40'}`}
                     >
                       {opt.label}
                     </button>
@@ -773,7 +775,7 @@ export function DiscoveryFilterPanel({
               </p>
             </div>
             <div>
-              <p className="text-xs text-ink-2">
+              <p className="text-sm leading-[1.7] text-ink-2">
                 Exclusão de tecnologias indisponível no contrato atual Apollo.
               </p>
               <span
@@ -814,7 +816,7 @@ export function DiscoveryFilterPanel({
                           tecnologiasExcluir: next.length ? next.join(',') : undefined,
                         });
                       }}
-                      className={`px-2 py-1 rounded-md text-[11px] font-medium border transition-colors ${selected ? 'bg-btn-danger border-btn-danger text-[#F8F9FF]' : 'bg-surface-2 border-line text-ink-2 hover:border-danger/50'}`}
+                      className={`bh-official-control px-2 py-1 rounded-md text-[11px] font-medium border transition-colors ${selected ? 'bg-btn-danger border-btn-danger text-on-brand' : 'bg-surface-2 border-line text-ink-2 hover:border-danger/50'}`}
                     >
                       {opt.label}
                     </button>
@@ -840,7 +842,7 @@ export function DiscoveryFilterPanel({
                 onChange={(e) =>
                   setCriteria({ ...criteria, localizacaoExcluir: e.target.value || undefined })
                 }
-                className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
               />
               <p className="text-[10px] text-ink-2 mt-1">
                 Cidades/estados a descartar, separados por vírgula.
@@ -869,7 +871,7 @@ export function DiscoveryFilterPanel({
           id="btn-discover"
           onClick={onDiscover}
           disabled={isSearching}
-          className="w-full bg-brand text-on-brand py-4 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
+          className="bh-official-control w-full bg-brand text-on-brand py-4 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
         >
           {isSearching ? (
             <>

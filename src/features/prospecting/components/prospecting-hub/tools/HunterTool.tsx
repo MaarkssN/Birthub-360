@@ -105,14 +105,17 @@ export function HunterTool({ configured }: { configured: boolean }) {
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-8">
-      <div className="xl:col-span-4 bg-surface p-6 rounded-2xl border border-line shadow-sm space-y-4">
+      <div
+        data-accent="blue"
+        className="bh-platform-card xl:col-span-4 bg-surface p-6 rounded-2xl border border-line shadow-sm space-y-4"
+      >
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center text-brand-ink dark:text-brand">
             <Mail size={18} />
           </div>
           <h2 className="font-black text-lg text-ink">Hunter.io</h2>
         </div>
-        <p className="text-xs text-ink-2">
+        <p className="text-sm leading-[1.7] text-ink-2">
           Busca só no Hunter.io Domain Search — pessoas reais a partir de e-mails publicados num
           domínio.
         </p>
@@ -130,7 +133,7 @@ export function HunterTool({ configured }: { configured: boolean }) {
             id="hu-domain"
             type="text"
             placeholder="empresa.com.br"
-            className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+            className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
             value={domainInput}
             onChange={(e) => setDomainInput(e.target.value)}
           />
@@ -146,7 +149,7 @@ export function HunterTool({ configured }: { configured: boolean }) {
             id="hu-empresa"
             type="text"
             placeholder="Opcional — usa o domínio se vazio"
-            className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+            className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
           />
@@ -156,7 +159,7 @@ export function HunterTool({ configured }: { configured: boolean }) {
           type="button"
           onClick={handleSearch}
           disabled={isSearching}
-          className="w-full bg-brand-active text-on-brand py-3.5 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
+          className="bh-official-control w-full bg-brand-active text-on-brand py-3.5 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
         >
           {isSearching ? (
             <>
@@ -176,7 +179,7 @@ export function HunterTool({ configured }: { configured: boolean }) {
           <input
             type="text"
             placeholder="Nome completo da pessoa"
-            className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+            className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
             value={verifyName}
             onChange={(e) => setVerifyName(e.target.value)}
           />
@@ -184,7 +187,7 @@ export function HunterTool({ configured }: { configured: boolean }) {
             type="button"
             onClick={handleVerifyEmail}
             disabled={isVerifying}
-            className="w-full bg-surface-2 border border-line text-ink py-2.5 rounded-xl font-bold text-xs hover:border-brand/40 disabled:opacity-70 transition-colors flex items-center justify-center gap-2"
+            className="bh-official-control w-full bg-surface-2 border border-line text-ink py-2.5 rounded-xl font-bold text-xs hover:border-brand/40 disabled:opacity-70 transition-colors flex items-center justify-center gap-2"
           >
             {isVerifying ? (
               <>
@@ -197,7 +200,7 @@ export function HunterTool({ configured }: { configured: boolean }) {
             )}
           </button>
           {verifyResult && (
-            <p className="text-xs text-ink-2">
+            <p className="text-sm leading-[1.7] text-ink-2">
               {verifyResult.email ? (
                 <>
                   E-mail encontrado:{' '}
@@ -239,14 +242,17 @@ export function HunterTool({ configured }: { configured: boolean }) {
           return (
             <div
               key={key}
-              className="bg-surface p-5 rounded-2xl border border-line shadow-sm flex flex-wrap items-center gap-x-4 gap-y-2"
+              data-accent="blue"
+              className="bh-platform-card bg-surface p-5 rounded-2xl border border-line shadow-sm flex flex-wrap items-center gap-x-4 gap-y-2"
             >
               <div className="w-9 h-9 rounded-full bg-brand/10 flex items-center justify-center text-brand-ink dark:text-brand shrink-0">
                 <User size={16} />
               </div>
               <div className="min-w-0">
                 <p className="font-bold text-sm text-ink">{contact.name}</p>
-                {contact.title && <p className="text-xs text-ink-2">{contact.title}</p>}
+                {contact.title && (
+                  <p className="text-sm leading-[1.7] text-ink-2">{contact.title}</p>
+                )}
               </div>
               {contact.email && (
                 <a
@@ -292,7 +298,7 @@ export function HunterTool({ configured }: { configured: boolean }) {
                     type="button"
                     onClick={() => promoteContact(contact, idx)}
                     disabled={promotingKey === key}
-                    className="bg-brand-active text-on-brand px-4 py-2 rounded-xl font-bold text-xs hover:brightness-110 transition-colors flex items-center gap-2 disabled:opacity-60"
+                    className="bh-official-control bg-brand-active text-on-brand px-4 py-2 rounded-xl font-bold text-xs hover:brightness-110 transition-colors flex items-center gap-2 disabled:opacity-60"
                   >
                     {promotingKey === key ? (
                       <Loader2 className="animate-spin" size={13} />

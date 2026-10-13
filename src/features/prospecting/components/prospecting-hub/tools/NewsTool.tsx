@@ -47,14 +47,17 @@ export function NewsTool(_props: { configured: boolean }) {
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-8">
-      <div className="xl:col-span-4 bg-surface p-6 rounded-2xl border border-line shadow-sm space-y-4">
+      <div
+        data-accent="blue"
+        className="bh-platform-card xl:col-span-4 bg-surface p-6 rounded-2xl border border-line shadow-sm space-y-4"
+      >
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center text-brand">
             <Newspaper size={18} />
           </div>
           <h2 className="font-black text-lg text-ink">Notícias</h2>
         </div>
-        <p className="text-xs text-ink-2">
+        <p className="text-sm leading-[1.7] text-ink-2">
           Menções recentes de imprensa sobre uma empresa via GDELT (índice global de notícias,
           gratuito, sem chave, últimos 6 meses).
         </p>
@@ -70,7 +73,7 @@ export function NewsTool(_props: { configured: boolean }) {
             id="news-empresa"
             type="text"
             placeholder="Nome completo da empresa"
-            className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+            className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
@@ -81,7 +84,7 @@ export function NewsTool(_props: { configured: boolean }) {
           type="button"
           onClick={handleSearch}
           disabled={isSearching}
-          className="w-full bg-brand-active text-on-brand py-3.5 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
+          className="bh-official-control w-full bg-brand-active text-on-brand py-3.5 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
         >
           {isSearching ? (
             <>
@@ -115,7 +118,8 @@ export function NewsTool(_props: { configured: boolean }) {
             href={mention.url}
             target="_blank"
             rel="noreferrer"
-            className="block bg-surface p-5 rounded-2xl border border-line shadow-sm hover:border-brand/40 transition-colors"
+            data-accent="blue"
+            className="bh-platform-card block bg-surface p-5 rounded-2xl border border-line shadow-sm  transition-colors"
           >
             <div className="flex items-start justify-between gap-3">
               <p className="font-bold text-sm text-ink leading-snug">{mention.title}</p>

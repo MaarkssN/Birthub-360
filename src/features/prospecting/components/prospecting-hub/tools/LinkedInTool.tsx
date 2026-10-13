@@ -205,14 +205,14 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
         <button
           type="button"
           onClick={() => setSubTab('empresas')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs transition-colors ${subTab === 'empresas' ? 'bg-brand-active text-on-brand shadow-sm' : 'text-ink-2 hover:text-ink'}`}
+          className={`bh-official-control flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs transition-colors ${subTab === 'empresas' ? 'bg-brand-active text-on-brand shadow-sm' : 'text-ink-2 hover:text-ink'}`}
         >
           <Building2 size={14} /> Empresas
         </button>
         <button
           type="button"
           onClick={() => setSubTab('decisores')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs transition-colors ${subTab === 'decisores' ? 'bg-brand-active text-on-brand shadow-sm' : 'text-ink-2 hover:text-ink'}`}
+          className={`bh-official-control flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs transition-colors ${subTab === 'decisores' ? 'bg-brand-active text-on-brand shadow-sm' : 'text-ink-2 hover:text-ink'}`}
         >
           <Users size={14} /> Decisores
         </button>
@@ -220,8 +220,11 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
 
       {subTab === 'empresas' && (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8">
-          <div className="xl:col-span-4 bg-surface p-6 rounded-2xl border border-line shadow-sm space-y-4">
-            <p className="text-xs text-ink-2">
+          <div
+            data-accent="blue"
+            className="bh-platform-card xl:col-span-4 bg-surface p-6 rounded-2xl border border-line shadow-sm space-y-4"
+          >
+            <p className="text-sm leading-[1.7] text-ink-2">
               Busca empresas via Apollo e mostra só as que têm página real de LinkedIn confirmada.
             </p>
             <div>
@@ -235,7 +238,7 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
                 id="li-segmento"
                 type="text"
                 list="li-segmento-suggestions"
-                className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
                 value={companyCriteria.segmento}
                 onChange={(e) =>
                   setCompanyCriteria({ ...companyCriteria, segmento: e.target.value })
@@ -258,7 +261,7 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
                 id="li-estado"
                 type="text"
                 list="li-estado-suggestions"
-                className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
                 value={companyCriteria.estado || ''}
                 onChange={(e) =>
                   setCompanyCriteria({
@@ -278,7 +281,7 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
               type="button"
               onClick={searchCompanies}
               disabled={isSearchingCompanies}
-              className="w-full bg-brand-active text-on-brand py-3.5 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
+              className="bh-official-control w-full bg-brand-active text-on-brand py-3.5 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
             >
               {isSearchingCompanies ? (
                 <>
@@ -327,8 +330,11 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
 
       {subTab === 'decisores' && (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8">
-          <div className="xl:col-span-4 bg-surface p-6 rounded-2xl border border-line shadow-sm space-y-4">
-            <p className="text-xs text-ink-2">
+          <div
+            data-accent="blue"
+            className="bh-platform-card xl:col-span-4 bg-surface p-6 rounded-2xl border border-line shadow-sm space-y-4"
+          >
+            <p className="text-sm leading-[1.7] text-ink-2">
               Busca decisores via Apollo (com fallback Hunter) e mostra só os que têm perfil real de
               LinkedIn.
             </p>
@@ -343,7 +349,7 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
                 id="li-domain"
                 type="text"
                 placeholder="empresa.com.br"
-                className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
                 value={domainInput}
                 onChange={(e) => setDomainInput(e.target.value)}
               />
@@ -359,7 +365,7 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
                 id="li-cargos"
                 type="text"
                 placeholder="Ex: Diretor de Logística, CEO"
-                className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+                className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
                 value={cargosInput}
                 onChange={(e) => setCargosInput(e.target.value)}
               />
@@ -368,7 +374,7 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
               type="button"
               onClick={searchPeople}
               disabled={isSearchingPeople}
-              className="w-full bg-brand-active text-on-brand py-3.5 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
+              className="bh-official-control w-full bg-brand-active text-on-brand py-3.5 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
             >
               {isSearchingPeople ? (
                 <>
@@ -403,14 +409,15 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
               return (
                 <div
                   key={key}
-                  className="bg-surface p-5 rounded-2xl border border-line shadow-sm flex flex-wrap items-center gap-x-4 gap-y-2"
+                  data-accent="blue"
+                  className="bh-platform-card bg-surface p-5 rounded-2xl border border-line shadow-sm flex flex-wrap items-center gap-x-4 gap-y-2"
                 >
                   <div className="w-9 h-9 rounded-full bg-brand/10 flex items-center justify-center text-brand-ink dark:text-brand shrink-0">
                     <User size={16} />
                   </div>
                   <div className="min-w-0">
                     <p className="font-bold text-sm text-ink">{dm.name}</p>
-                    {dm.title && <p className="text-xs text-ink-2">{dm.title}</p>}
+                    {dm.title && <p className="text-sm leading-[1.7] text-ink-2">{dm.title}</p>}
                   </div>
                   <a
                     href={dm.linkedinUrl}
@@ -430,7 +437,7 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
                         type="button"
                         onClick={() => promotePerson(dm, idx)}
                         disabled={promotingKey === key}
-                        className="bg-brand-active text-on-brand px-4 py-2 rounded-xl font-bold text-xs hover:brightness-110 transition-colors flex items-center gap-2 disabled:opacity-60"
+                        className="bh-official-control bg-brand-active text-on-brand px-4 py-2 rounded-xl font-bold text-xs hover:brightness-110 transition-colors flex items-center gap-2 disabled:opacity-60"
                       >
                         {promotingKey === key ? (
                           <Loader2 className="animate-spin" size={13} />
@@ -448,7 +455,10 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
         </div>
       )}
 
-      <div className="bg-surface-2 p-5 rounded-2xl border border-line space-y-3">
+      <div
+        data-accent="blue"
+        className="bh-platform-card bg-surface-2 p-5 rounded-2xl border border-line space-y-3"
+      >
         <p className="text-[10px] tracking-wider font-bold uppercase text-ink-2 flex items-center gap-1.5">
           <Wand2 size={12} /> Gerador manual (quando a Apollo não encontrou o perfil)
         </p>
@@ -458,28 +468,28 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
             placeholder="Nome da pessoa"
             value={manualName}
             onChange={(e) => setManualName(e.target.value)}
-            className="p-2.5 bg-surface rounded-xl border border-line outline-none focus:border-brand text-sm text-ink"
+            className="bh-official-control p-2.5 bg-surface rounded-xl border border-line outline-none focus:border-brand text-sm text-ink"
           />
           <input
             type="text"
             placeholder="Cargo (opcional)"
             value={manualTitle}
             onChange={(e) => setManualTitle(e.target.value)}
-            className="p-2.5 bg-surface rounded-xl border border-line outline-none focus:border-brand text-sm text-ink"
+            className="bh-official-control p-2.5 bg-surface rounded-xl border border-line outline-none focus:border-brand text-sm text-ink"
           />
           <input
             type="text"
             placeholder="Empresa"
             value={manualCompany}
             onChange={(e) => setManualCompany(e.target.value)}
-            className="p-2.5 bg-surface rounded-xl border border-line outline-none focus:border-brand text-sm text-ink"
+            className="bh-official-control p-2.5 bg-surface rounded-xl border border-line outline-none focus:border-brand text-sm text-ink"
           />
           <input
             type="text"
             placeholder="URL do LinkedIn já conhecida (opcional)"
             value={manualKnownUrl}
             onChange={(e) => setManualKnownUrl(e.target.value)}
-            className="p-2.5 bg-surface rounded-xl border border-line outline-none focus:border-brand text-sm text-ink"
+            className="bh-official-control p-2.5 bg-surface rounded-xl border border-line outline-none focus:border-brand text-sm text-ink"
           />
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -487,7 +497,7 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
             type="button"
             onClick={generateManualLink}
             disabled={!manualName.trim()}
-            className="bg-surface border border-line text-ink px-4 py-2 rounded-xl font-bold text-xs hover:border-brand/40 disabled:opacity-50 flex items-center gap-2"
+            className="bh-official-control bg-surface border border-line text-ink px-4 py-2 rounded-xl font-bold text-xs hover:border-brand/40 disabled:opacity-50 flex items-center gap-2"
           >
             <Wand2 size={13} /> Gerar link
           </button>
@@ -511,7 +521,7 @@ export function LinkedInTool({ configured }: { configured: boolean }) {
                   type="button"
                   onClick={promoteManual}
                   disabled={promotingKey === 'li-manual'}
-                  className="bg-brand-active text-on-brand px-4 py-2 rounded-xl font-bold text-xs hover:brightness-110 flex items-center gap-2 disabled:opacity-60"
+                  className="bh-official-control bg-brand-active text-on-brand px-4 py-2 rounded-xl font-bold text-xs hover:brightness-110 flex items-center gap-2 disabled:opacity-60"
                 >
                   {promotingKey === 'li-manual' ? (
                     <Loader2 className="animate-spin" size={13} />

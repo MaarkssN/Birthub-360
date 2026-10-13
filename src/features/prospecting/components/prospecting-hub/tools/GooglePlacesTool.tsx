@@ -89,14 +89,17 @@ export function GooglePlacesTool({ configured }: { configured: boolean }) {
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-8">
-      <div className="xl:col-span-4 bg-surface p-6 rounded-2xl border border-line shadow-sm space-y-4">
+      <div
+        data-accent="blue"
+        className="bh-platform-card xl:col-span-4 bg-surface p-6 rounded-2xl border border-line shadow-sm space-y-4"
+      >
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center text-brand-ink dark:text-brand">
             <MapPin size={18} />
           </div>
           <h2 className="font-black text-lg text-ink">Google Places</h2>
         </div>
-        <p className="text-xs text-ink-2">
+        <p className="text-sm leading-[1.7] text-ink-2">
           Busca só no Google Places (New) Text Search — sem Apollo, sem OpenStreetMap.
         </p>
 
@@ -114,7 +117,7 @@ export function GooglePlacesTool({ configured }: { configured: boolean }) {
             type="text"
             list="gp-segmento-suggestions"
             placeholder="Ex: Transportadora, Academia, Restaurante..."
-            className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+            className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
             value={criteria.segmento}
             onChange={(e) => setCriteria({ ...criteria, segmento: e.target.value })}
           />
@@ -137,7 +140,7 @@ export function GooglePlacesTool({ configured }: { configured: boolean }) {
               id="gp-estado"
               type="text"
               list="gp-estado-suggestions"
-              className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+              className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
               value={criteria.estado}
               onChange={(e) => setCriteria({ ...criteria, estado: e.target.value })}
             />
@@ -158,7 +161,7 @@ export function GooglePlacesTool({ configured }: { configured: boolean }) {
               id="gp-cidade"
               type="text"
               placeholder="Ex: Campinas"
-              className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+              className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
               value={criteria.cidade}
               onChange={(e) => setCriteria({ ...criteria, cidade: e.target.value })}
             />
@@ -176,7 +179,7 @@ export function GooglePlacesTool({ configured }: { configured: boolean }) {
             id="gp-nome"
             type="text"
             placeholder="Busca direta por nome"
-            className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+            className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
             value={criteria.nomeEmpresa}
             onChange={(e) => setCriteria({ ...criteria, nomeEmpresa: e.target.value })}
           />
@@ -194,7 +197,7 @@ export function GooglePlacesTool({ configured }: { configured: boolean }) {
             type="number"
             min={1}
             max={20}
-            className="w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
+            className="bh-official-control w-full p-3 bg-surface-2 rounded-xl border border-line outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors text-sm font-medium text-ink"
             value={criteria.quantidade}
             onChange={(e) => setCriteria({ ...criteria, quantidade: Number(e.target.value) || 10 })}
           />
@@ -204,7 +207,7 @@ export function GooglePlacesTool({ configured }: { configured: boolean }) {
           type="button"
           onClick={handleSearch}
           disabled={isSearching}
-          className="w-full bg-brand-active text-on-brand py-3.5 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
+          className="bh-official-control w-full bg-brand-active text-on-brand py-3.5 rounded-xl font-bold hover:brightness-110 disabled:opacity-80 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand/20"
         >
           {isSearching ? (
             <>
