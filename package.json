@@ -129,7 +129,7 @@
     "@tailwindcss/oxide": "^4.3.3",
     "@tailwindcss/vite": "^4.1.14",
     "@tanstack/react-query": "^5.103.1",
-    "@tanstack/react-virtual": "^3.14.11",
+    "@tanstack/react-virtual": "^3.14.15",
     "@tiptap/extension-character-count": "^3.30.6",
     "@tiptap/extension-placeholder": "^3.30.6",
     "@tiptap/react": "^3.30.6",
