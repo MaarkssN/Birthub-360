@@ -22,10 +22,6 @@ import {
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../../contexts/AuthContext.js';
-import { useTheme } from '../../../contexts/ThemeContext.js';
-import { authClient } from '../../../lib/auth-client.js';
-import { SoundFX } from '../../../lib/soundEffects.js';
 import { BirthHubLogo } from '../../../components/brand/BirthHubLogo.js';
 import {
   AiDiagnosticLayerIcon,
@@ -48,7 +44,6 @@ import {
   LostDealsCardIcon,
   MultiCrmDataLayerIcon,
   PerfSectionIcon,
-  PillarsSectionIcon,
   Pillar1HubIcon,
   Pillar2IntelIcon,
   Pillar3OrchIcon,
@@ -57,11 +52,16 @@ import {
   Pillar6AiIcon,
   Pillar7AutoIcon,
   Pillar8EngIcon,
+  PillarsSectionIcon,
   PlatformSectionIcon,
   ProblemSectionIcon,
   ReactiveCardIcon,
   SilosCardIcon,
 } from '../../../components/brand/LandingTitleIcons.js';
+import { useAuth } from '../../../contexts/AuthContext.js';
+import { useTheme } from '../../../contexts/ThemeContext.js';
+import { authClient } from '../../../lib/auth-client.js';
+import { SoundFX } from '../../../lib/soundEffects.js';
 import './Landing360.css';
 
 // 8 PILARES OFICIAIS COMPLETOS DO BIRTH HUB 360° (PALETA NEON OFICIAL - DOURADO RADIANTE)
@@ -123,7 +123,7 @@ const OFFICIAL_PILLARS = [
     desc: 'Copiloto comercial ancorado nos dados da empresa, diagnóstico de entraves e suporte ativo em negociações.',
     symbol: '✦',
     color: '#8B7DFF', // Íris / Roxo Neon
-    tag: 'Copiloto & Modelos',
+    tag: 'Contexto & Decisão',
     focus: 'Agentes & Diagnóstico Contextual',
   },
   {
@@ -191,6 +191,18 @@ const FEATURE_TAGS = [
     desc: 'Integre interações de voz ao acompanhamento das oportunidades comerciais.',
   },
 ];
+
+const NAV_LINKS = [
+  { href: '#problema', label: 'Problema' },
+  { href: '#plataforma', label: 'Plataforma' },
+  { href: '#pilares', label: '8 Pilares' },
+  { href: '#fluxo', label: 'Fluxo' },
+  { href: '#ia', label: 'IA' },
+  { href: '#automacao', label: 'Automação' },
+  { href: '#performance', label: 'Performance' },
+  { href: '#previsibilidade', label: 'Previsibilidade' },
+  { href: '#ecossistema', label: 'Ecossistema' },
+] as const;
 
 function BH360LogoMark({ size = 52 }: { size?: number }) {
   return (
@@ -358,58 +370,40 @@ export function Landing360({
       ════════════════════════════════════════════════════════════════════ */}
       <div className={activeScreen === 'intro' ? 'block' : 'hidden'}>
         {/* 1. NAVBAR FIXA */}
-        <header className="navbar-sticky w-full px-5 py-3 sm:px-8 lg:px-14">
+        <header className="navbar-sticky w-full px-5 py-3.5 sm:py-4 sm:px-8 lg:px-14">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <a href="#hero" className="flex items-center gap-3 group">
-              <BH360LogoMark size={44} />
+            <a href="#hero" className="flex items-center gap-3.5 group">
+              <BH360LogoMark size={52} />
               <div className="flex flex-col">
-                <span className="font-display text-xl font-bold leading-tight tracking-tight">
+                <span className="font-display text-2xl font-bold leading-tight tracking-tight">
                   <span className="landing-title-cyan font-bold">Birth Hub</span>
                   <span className="landing-title-pink ml-1 font-extrabold">360°</span>
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#00D4FF] font-semibold">
+                <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#00D4FF] font-bold">
                   Command Center
                 </span>
               </div>
             </a>
 
             {/* Links de navegação desktop */}
-            <nav className="hidden xl:flex items-center gap-6 font-mono text-xs font-semibold landing-subtitle">
-              <a href="#problema" className="hover:text-[#00D4FF] transition-colors">
-                Problema
-              </a>
-              <a href="#plataforma" className="hover:text-[#00D4FF] transition-colors">
-                Plataforma
-              </a>
-              <a href="#pilares" className="hover:text-[#00D4FF] transition-colors">
-                8 Pilares
-              </a>
-              <a href="#fluxo" className="hover:text-[#00D4FF] transition-colors">
-                Fluxo
-              </a>
-              <a href="#ia" className="hover:text-[#00D4FF] transition-colors">
-                IA
-              </a>
-              <a href="#automacao" className="hover:text-[#00D4FF] transition-colors">
-                Automação
-              </a>
-              <a href="#performance" className="hover:text-[#00D4FF] transition-colors">
-                Performance
-              </a>
-              <a href="#previsibilidade" className="hover:text-[#00D4FF] transition-colors">
-                Previsibilidade
-              </a>
-              <a href="#ecossistema" className="hover:text-[#00D4FF] transition-colors">
-                Ecossistema
-              </a>
+            <nav className="hidden xl:flex items-center gap-7 font-mono text-[13px] font-semibold landing-subtitle">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="py-1 px-1 hover:text-[#00D4FF] transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
             </nav>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
               {/* Botão de Alternância de Tema (Light / Dark) */}
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="landing-theme-toggle-btn"
+                className="landing-theme-toggle-btn p-2.5"
                 aria-label={theme === 'dark' ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro'}
                 title={theme === 'dark' ? 'Ativar Modo Claro' : 'Ativar Modo Escuro'}
               >
@@ -424,7 +418,7 @@ export function Landing360({
               <button
                 type="button"
                 onClick={handleGoToLogin}
-                className="btn-cta-light hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
+                className="btn-cta-light hidden sm:inline-flex items-center gap-2 px-6 py-3 rounded-xl font-mono text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer shadow-md"
               >
                 <span>Acessar Plataforma</span>
                 <ArrowRight className="w-4 h-4" />
@@ -454,17 +448,7 @@ export function Landing360({
           {mobileMenuOpen && (
             <div className="xl:hidden max-w-7xl mx-auto mt-3 pt-3 border-t border-slate-700/60 bg-slate-900/95 backdrop-blur-xl rounded-2xl p-4 shadow-2xl border border-slate-800/80 animate-in fade-in slide-in-from-top-2 duration-200">
               <nav className="flex flex-col gap-1.5 font-mono text-xs font-semibold text-slate-300">
-                {[
-                  { href: '#problema', label: 'Problema' },
-                  { href: '#plataforma', label: 'Plataforma' },
-                  { href: '#pilares', label: '8 Pilares' },
-                  { href: '#fluxo', label: 'Fluxo Operacional' },
-                  { href: '#ia', label: 'Inteligência Artificial' },
-                  { href: '#automacao', label: 'Automação' },
-                  { href: '#performance', label: 'Performance' },
-                  { href: '#previsibilidade', label: 'Previsibilidade' },
-                  { href: '#ecossistema', label: 'Ecossistema Multi-CRM' },
-                ].map((item) => (
+                {NAV_LINKS.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
@@ -575,8 +559,24 @@ export function Landing360({
               </a>
             </div>
 
+            {/* Microelemento Estratégico: Arquitetura Operacional do Birth Hub 360° */}
+            <div className="mt-12 sm:mt-14 inline-flex items-center flex-wrap justify-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full border border-slate-300/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold mr-1">
+                ARQUITETURA OPERACIONAL:
+              </span>
+              <span className="font-mono text-xs font-bold text-[#00D4FF]">DADOS</span>
+              <span className="text-slate-400 dark:text-slate-600 font-mono text-xs">→</span>
+              <span className="font-mono text-xs font-bold text-[#8B7DFF]">INTELIGÊNCIA</span>
+              <span className="text-slate-400 dark:text-slate-600 font-mono text-xs">→</span>
+              <span className="font-mono text-xs font-bold text-[#FF2D9B]">DECISÃO</span>
+              <span className="text-slate-400 dark:text-slate-600 font-mono text-xs">→</span>
+              <span className="font-mono text-xs font-bold text-[#00D4FF]">EXECUÇÃO</span>
+              <span className="text-slate-400 dark:text-slate-600 font-mono text-xs">→</span>
+              <span className="font-mono text-xs font-bold text-[#F59E0B]">APRENDIZADO</span>
+            </div>
+
             {/* Capacidades reais: Título Centralizado com Multi-CRM */}
-            <div className="mt-14 pt-8 border-t border-slate-700/60 w-full max-w-5xl">
+            <div className="mt-10 sm:mt-12 pt-8 border-t border-slate-700/60 w-full max-w-5xl">
               <div className="flex items-center justify-center gap-2.5 mb-6 text-center">
                 <CapabilitiesTitleIcon size={20} color="#00D4FF" />
                 <h3 className="font-mono text-xs font-bold uppercase tracking-widest landing-title-cyan">
@@ -587,8 +587,8 @@ export function Landing360({
                 {FEATURE_TAGS.map((tag, index) => (
                   <div
                     key={tag.label}
-                    className="capability-card flex flex-col items-center justify-center text-center p-5 rounded-2xl"
-                    style={{ borderColor: tag.color, animationDelay: `${index * 45}ms` }}
+                    className="capability-card flex flex-col items-center justify-center text-center p-5 rounded-2xl border"
+                    style={{ borderColor: `${tag.color}40`, animationDelay: `${index * 45}ms` }}
                   >
                     <span
                       className="block mx-auto mb-3 w-2.5 h-2.5 rounded-full shadow-md"
@@ -635,7 +635,7 @@ export function Landing360({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="section-card p-6 border-t-2 border-t-[#FF2D9B] text-center flex flex-col items-center">
+              <div className="section-card p-6 border border-[#FF2D9B]/30 hover:border-[#FF2D9B]/60 text-center flex flex-col items-center">
                 <div className="w-12 h-12 rounded-xl bg-[#FF2D9B]/15 text-[#FF2D9B] flex items-center justify-center mb-4">
                   <SilosCardIcon size={24} color="#FF2D9B" />
                 </div>
@@ -650,7 +650,7 @@ export function Landing360({
                 </p>
               </div>
 
-              <div className="section-card p-6 border-t-2 border-t-[#F59E0B] text-center flex flex-col items-center">
+              <div className="section-card p-6 border border-[#F59E0B]/30 hover:border-[#F59E0B]/60 text-center flex flex-col items-center">
                 <div className="w-12 h-12 rounded-xl bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center mb-4">
                   <ReactiveCardIcon size={24} color="#F59E0B" />
                 </div>
@@ -665,7 +665,7 @@ export function Landing360({
                 </p>
               </div>
 
-              <div className="section-card p-6 border-t-2 border-t-[#00D4FF] text-center flex flex-col items-center">
+              <div className="section-card p-6 border border-[#00D4FF]/30 hover:border-[#00D4FF]/60 text-center flex flex-col items-center">
                 <div className="w-12 h-12 rounded-xl bg-[#00D4FF]/15 text-[#00D4FF] flex items-center justify-center mb-4">
                   <LostDealsCardIcon size={24} color="#00D4FF" />
                 </div>
@@ -706,7 +706,7 @@ export function Landing360({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="section-card p-6 flex flex-col items-center text-center">
+              <div className="section-card p-6 border border-[#00D4FF]/30 hover:border-[#00D4FF]/60 flex flex-col items-center text-center">
                 <div className="flex items-center justify-center gap-2 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-[#00D4FF]/15 text-[#00D4FF] flex items-center justify-center">
                     <MultiCrmDataLayerIcon size={24} color="#00D4FF" />
@@ -726,7 +726,7 @@ export function Landing360({
                 </p>
               </div>
 
-              <div className="section-card p-6 flex flex-col items-center text-center">
+              <div className="section-card p-6 border border-[#FF2D9B]/30 hover:border-[#FF2D9B]/60 flex flex-col items-center text-center">
                 <div className="flex items-center justify-center gap-2 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-[#FF2D9B]/15 text-[#FF2D9B] flex items-center justify-center">
                     <AiDiagnosticLayerIcon size={24} color="#FF2D9B" />
@@ -745,7 +745,7 @@ export function Landing360({
                 </p>
               </div>
 
-              <div className="section-card p-6 flex flex-col items-center text-center">
+              <div className="section-card p-6 border border-[#F59E0B]/30 hover:border-[#F59E0B]/60 flex flex-col items-center text-center">
                 <div className="flex items-center justify-center gap-2 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center">
                     <ExecutionLayerIcon size={24} color="#F59E0B" />
@@ -826,16 +826,10 @@ export function Landing360({
                         : ''
                     }`}
                     style={{
-                      borderColor: isActive ? p.color : `${p.color}55`,
-                      borderWidth: isActive ? '2px' : '1.5px',
+                      borderColor: isActive ? p.color : `${p.color}40`,
+                      borderWidth: isActive ? '2px' : '1px',
                     }}
                   >
-                    {/* Barra de destaque colorida superior */}
-                    <div
-                      className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl transition-all duration-300 group-hover:h-2"
-                      style={{ background: p.color }}
-                    />
-
                     {/* Topo do Card */}
                     <div className="flex items-center justify-between mb-3 pt-1">
                       <div className="flex items-center gap-2">
@@ -1122,7 +1116,7 @@ export function Landing360({
 
             <div className="flex flex-col lg:flex-row items-center gap-10">
               <div className="lg:w-1/2 space-y-4">
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-white dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div className="flex items-start gap-3 p-4 rounded-xl bg-white dark:bg-[#0B1120] border border-[#00D4FF]/30 hover:border-[#00D4FF]/60 shadow-sm transition-all">
                   <div className="w-6 h-6 rounded-full bg-[#00D4FF]/20 text-[#00D4FF] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-4 h-4" />
                   </div>
@@ -1135,7 +1129,7 @@ export function Landing360({
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-white dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div className="flex items-start gap-3 p-4 rounded-xl bg-white dark:bg-[#0B1120] border border-[#FF2D9B]/30 hover:border-[#FF2D9B]/60 shadow-sm transition-all">
                   <div className="w-6 h-6 rounded-full bg-[#FF2D9B]/20 text-[#FF2D9B] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-4 h-4" />
                   </div>
@@ -1148,7 +1142,7 @@ export function Landing360({
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-white dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div className="flex items-start gap-3 p-4 rounded-xl bg-white dark:bg-[#0B1120] border border-[#F59E0B]/30 hover:border-[#F59E0B]/60 shadow-sm transition-all">
                   <div className="w-6 h-6 rounded-full bg-[#F59E0B]/20 text-[#F59E0B] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-4 h-4" />
                   </div>
@@ -1163,7 +1157,7 @@ export function Landing360({
               </div>
 
               <div className="lg:w-1/2 w-full">
-                <div className="section-card p-6 border-2 border-[#FF2D9B]/30 bg-white dark:bg-[#0B1120] shadow-2xl">
+                <div className="section-card p-6 border border-[#FF2D9B]/40 hover:border-[#FF2D9B]/70 bg-white dark:bg-[#0B1120] shadow-2xl">
                   <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
                     <div className="flex items-center gap-2">
                       <span className="w-3 h-3 rounded-full bg-[#FF2D9B] animate-pulse" />
@@ -1251,44 +1245,68 @@ export function Landing360({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="section-card p-6 flex flex-col items-center text-center">
-                <div className="w-12 h-12 rounded-xl bg-[#00D4FF]/15 text-[#00D4FF] flex items-center justify-center font-bold mb-4">
-                  <Workflow className="w-6 h-6" />
+            {/* Painel do Pipeline de Automação Conectada */}
+            <div className="rounded-2xl bg-white/70 dark:bg-[#0F172A]/80 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xl">
+              <div className="flex items-center justify-between mb-6 pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#00D4FF] animate-pulse" />
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#00D4FF]">
+                    Pipeline de Execução Autônoma · Multi-CRM
+                  </span>
                 </div>
-                <h3 className="font-display text-base font-bold text-[#00D4FF] mb-2 text-center">
-                  Sincronização Multi-CRM
-                </h3>
-                <p className="landing-subtitle text-xs sm:text-sm leading-relaxed text-center">
-                  Atualizações automáticas de campos, estágios de oportunidade e tarefas em
-                  Bitrix24, HubSpot, Salesforce e Pipedrive sem digitação dupla.
-                </p>
+                <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 hidden sm:inline">
+                  Gatilhos e ações em tempo real
+                </span>
               </div>
 
-              <div className="section-card p-6 flex flex-col items-center text-center">
-                <div className="w-12 h-12 rounded-xl bg-[#FF2D9B]/15 text-[#FF2D9B] flex items-center justify-center font-bold mb-4">
-                  <Zap className="w-6 h-6" />
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="p-5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-[#00D4FF]/30 hover:border-[#00D4FF]/60 flex flex-col items-center text-center transition-all shadow-sm">
+                  <div className="w-12 h-12 rounded-xl bg-[#00D4FF]/15 text-[#00D4FF] flex items-center justify-center font-bold mb-3">
+                    <Workflow className="w-6 h-6" />
+                  </div>
+                  <span className="font-mono text-[10px] uppercase font-bold text-[#00D4FF] mb-1">
+                    01 · Conectividade Contínua
+                  </span>
+                  <h3 className="font-display text-base font-bold text-[#00D4FF] mb-2 text-center">
+                    Sincronização Multi-CRM
+                  </h3>
+                  <p className="landing-subtitle text-xs sm:text-sm leading-relaxed text-center">
+                    Atualizações automáticas de campos, estágios de oportunidade e tarefas em
+                    Bitrix24, HubSpot, Salesforce e Pipedrive sem digitação dupla.
+                  </p>
                 </div>
-                <h3 className="font-display text-base font-bold text-[#FF2D9B] mb-2 text-center">
-                  Gatilhos de Comportamento
-                </h3>
-                <p className="landing-subtitle text-xs sm:text-sm leading-relaxed text-center">
-                  Aberturas de proposta, acessos a links ou ausência de contato disparam alertas
-                  imediatos para a equipe responsável.
-                </p>
-              </div>
 
-              <div className="section-card p-6 flex flex-col items-center text-center">
-                <div className="w-12 h-12 rounded-xl bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center font-bold mb-4">
-                  <Target className="w-6 h-6" />
+                <div className="p-5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-[#FF2D9B]/30 hover:border-[#FF2D9B]/60 flex flex-col items-center text-center transition-all shadow-sm">
+                  <div className="w-12 h-12 rounded-xl bg-[#FF2D9B]/15 text-[#FF2D9B] flex items-center justify-center font-bold mb-3">
+                    <Zap className="w-6 h-6" />
+                  </div>
+                  <span className="font-mono text-[10px] uppercase font-bold text-[#FF2D9B] mb-1">
+                    02 · Telemetria em Tempo Real
+                  </span>
+                  <h3 className="font-display text-base font-bold text-[#FF2D9B] mb-2 text-center">
+                    Gatilhos de Comportamento
+                  </h3>
+                  <p className="landing-subtitle text-xs sm:text-sm leading-relaxed text-center">
+                    Aberturas de proposta, acessos a links ou ausência de contato disparam alertas
+                    imediatos para a equipe responsável.
+                  </p>
                 </div>
-                <h3 className="font-display text-base font-bold text-[#F59E0B] mb-2 text-center">
-                  Distribuição Inteligente
-                </h3>
-                <p className="landing-subtitle text-xs sm:text-sm leading-relaxed text-center">
-                  Roteamento de oportunidades com base em carga de trabalho, especialidade do
-                  vendedor e tamanho da conta.
-                </p>
+
+                <div className="p-5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-[#F59E0B]/30 hover:border-[#F59E0B]/60 flex flex-col items-center text-center transition-all shadow-sm">
+                  <div className="w-12 h-12 rounded-xl bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center font-bold mb-3">
+                    <Target className="w-6 h-6" />
+                  </div>
+                  <span className="font-mono text-[10px] uppercase font-bold text-[#F59E0B] mb-1">
+                    03 · Alocação de Contas
+                  </span>
+                  <h3 className="font-display text-base font-bold text-[#F59E0B] mb-2 text-center">
+                    Distribuição Inteligente
+                  </h3>
+                  <p className="landing-subtitle text-xs sm:text-sm leading-relaxed text-center">
+                    Roteamento de oportunidades com base em carga de trabalho, especialidade do
+                    vendedor e tamanho da conta.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -1329,7 +1347,7 @@ export function Landing360({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="section-card p-5 border-t-4 border-t-[#00D4FF] text-center flex flex-col items-center">
+              <div className="section-card p-5 border border-[#00D4FF]/35 hover:border-[#00D4FF]/70 text-center flex flex-col items-center transition-all shadow-sm">
                 <div className="font-mono text-xs text-[#00D4FF] uppercase font-bold">
                   Taxa de Conversão
                 </div>
@@ -1341,7 +1359,7 @@ export function Landing360({
                 </p>
               </div>
 
-              <div className="section-card p-5 border-t-4 border-t-[#FF2D9B] text-center flex flex-col items-center">
+              <div className="section-card p-5 border border-[#FF2D9B]/35 hover:border-[#FF2D9B]/70 text-center flex flex-col items-center transition-all shadow-sm">
                 <div className="font-mono text-xs text-[#FF2D9B] uppercase font-bold">
                   Velocidade de Vendas
                 </div>
@@ -1353,7 +1371,7 @@ export function Landing360({
                 </p>
               </div>
 
-              <div className="section-card p-5 border-t-4 border-t-[#F59E0B] text-center flex flex-col items-center">
+              <div className="section-card p-5 border border-[#F59E0B]/35 hover:border-[#F59E0B]/70 text-center flex flex-col items-center transition-all shadow-sm">
                 <div className="font-mono text-xs text-[#F59E0B] uppercase font-bold">
                   Gestão de Metas
                 </div>
@@ -1365,7 +1383,7 @@ export function Landing360({
                 </p>
               </div>
 
-              <div className="section-card p-5 border-t-4 border-t-[#8B7DFF] text-center flex flex-col items-center">
+              <div className="section-card p-5 border border-[#8B7DFF]/35 hover:border-[#8B7DFF]/70 text-center flex flex-col items-center transition-all shadow-sm">
                 <div className="font-mono text-xs text-[#8B7DFF] uppercase font-bold">
                   Motivos de Perda
                 </div>
@@ -1422,8 +1440,18 @@ export function Landing360({
               </p>
             </div>
 
+            {/* Faixa Orientadora Oficial */}
+            <div className="mb-8 flex justify-center">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-500 font-mono text-xs font-bold tracking-wide">
+                <span>✦ PRINCÍPIO:</span>
+                <span className="font-semibold text-slate-700 dark:text-slate-200">
+                  Uma faixa de receita baseada em dados reais, não uma promessa especulativa.
+                </span>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="section-card p-6 flex flex-col items-center text-center">
+              <div className="section-card p-6 border border-[#F59E0B]/30 hover:border-[#F59E0B]/60 flex flex-col items-center text-center transition-all shadow-sm">
                 <div className="w-10 h-10 rounded-lg bg-[#F59E0B]/20 text-[#F59E0B] flex items-center justify-center font-bold mb-3">
                   1
                 </div>
@@ -1436,7 +1464,7 @@ export function Landing360({
                 </p>
               </div>
 
-              <div className="section-card p-6 flex flex-col items-center text-center">
+              <div className="section-card p-6 border border-[#00D4FF]/30 hover:border-[#00D4FF]/60 flex flex-col items-center text-center transition-all shadow-sm">
                 <div className="w-10 h-10 rounded-lg bg-[#00D4FF]/20 text-[#00D4FF] flex items-center justify-center font-bold mb-3">
                   2
                 </div>
@@ -1449,7 +1477,7 @@ export function Landing360({
                 </p>
               </div>
 
-              <div className="section-card p-6 flex flex-col items-center text-center">
+              <div className="section-card p-6 border border-[#FF2D9B]/30 hover:border-[#FF2D9B]/60 flex flex-col items-center text-center transition-all shadow-sm">
                 <div className="w-10 h-10 rounded-lg bg-[#FF2D9B]/20 text-[#FF2D9B] flex items-center justify-center font-bold mb-3">
                   3
                 </div>
@@ -1466,10 +1494,13 @@ export function Landing360({
         </section>
 
         {/* 11. ECOSSISTEMA TECNOLÓGICO */}
-        <section id="ecossistema" className="px-5 py-16 sm:px-8 lg:px-14 landing-section-alt">
+        <section
+          id="ecossistema"
+          className="px-5 py-12 sm:py-14 sm:px-8 lg:px-14 landing-section-alt"
+        >
           <div className="max-w-6xl mx-auto">
             {/* Cabeçalho Centralizado com SVG Customizado */}
-            <div className="text-center max-w-3xl mx-auto mb-12">
+            <div className="text-center max-w-3xl mx-auto mb-8">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-widest bg-[#00D4FF]/10 border border-[#00D4FF]/40 text-[#00D4FF] mb-3.5 mx-auto">
                 {/* SVG 10: Constellation Network Hub */}
                 <svg
@@ -1530,63 +1561,63 @@ export function Landing360({
               </p>
             </div>
 
-            {/* Grid Multi-CRM Completo */}
+            {/* Grid Multi-CRM Completo com Status Operacional Real */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#00D4FF]/40 text-center flex flex-col items-center shadow-sm">
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#00D4FF]/30 hover:border-[#00D4FF]/65 text-center flex flex-col items-center shadow-sm transition-all">
                 <div className="font-mono text-sm font-bold text-[#00D4FF]">Bitrix24</div>
                 <div className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Conexão via API &amp; Webhooks
+                  API REST &amp; Webhooks · Homologado
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#FF2D9B]/40 text-center flex flex-col items-center shadow-sm">
-                <div className="font-mono text-sm font-bold text-[#FF2D9B]">HubSpot</div>
-                <div className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Conexão Bidirecional
-                </div>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#F59E0B]/40 text-center flex flex-col items-center shadow-sm">
-                <div className="font-mono text-sm font-bold text-[#F59E0B]">Salesforce</div>
-                <div className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Enterprise Connector
-                </div>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#22C55E]/40 text-center flex flex-col items-center shadow-sm">
-                <div className="font-mono text-sm font-bold text-[#22C55E]">Pipedrive</div>
-                <div className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Pipeline Sync
-                </div>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#38BDF8]/40 text-center flex flex-col items-center shadow-sm">
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#38BDF8]/30 hover:border-[#38BDF8]/65 text-center flex flex-col items-center shadow-sm transition-all">
                 <div className="font-mono text-sm font-bold text-[#38BDF8]">WhatsApp API</div>
                 <div className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Comunicação Direta
+                  Mensageria Direta · Operacional
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#F59E0B]/40 text-center flex flex-col items-center shadow-sm">
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#F59E0B]/30 hover:border-[#F59E0B]/65 text-center flex flex-col items-center shadow-sm transition-all">
                 <div className="font-mono text-sm font-bold text-[#F59E0B]">Telefonia em Nuvem</div>
                 <div className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Gravação &amp; Métricas
+                  3CX / Birth Voice · Homologado
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#00D4FF]/40 text-center flex flex-col items-center shadow-sm">
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#FF2D9B]/30 hover:border-[#FF2D9B]/65 text-center flex flex-col items-center shadow-sm transition-all">
+                <div className="font-mono text-sm font-bold text-[#FF2D9B]">E-mail Corporativo</div>
+                <div className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  Sincronização &amp; Histórico · Ativo
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#00D4FF]/30 hover:border-[#00D4FF]/65 text-center flex flex-col items-center shadow-sm transition-all">
                 <div className="font-mono text-sm font-bold text-[#00D4FF]">
                   Webhooks &amp; APIs
                 </div>
                 <div className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Conexão Flexível
+                  Arquitetura Aberta · Flexível
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#FF2D9B]/40 text-center flex flex-col items-center shadow-sm">
-                <div className="font-mono text-sm font-bold text-[#FF2D9B]">E-mail Corporativo</div>
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#FF2D9B]/30 hover:border-[#FF2D9B]/65 text-center flex flex-col items-center shadow-sm transition-all">
+                <div className="font-mono text-sm font-bold text-[#FF2D9B]">HubSpot</div>
                 <div className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Rastreabilidade Total
+                  Conector Multi-CRM · Disponível
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#F59E0B]/30 hover:border-[#F59E0B]/65 text-center flex flex-col items-center shadow-sm transition-all">
+                <div className="font-mono text-sm font-bold text-[#F59E0B]">Salesforce</div>
+                <div className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  Enterprise Connector · Disponível
+                </div>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0B1120] border border-[#22C55E]/30 hover:border-[#22C55E]/65 text-center flex flex-col items-center shadow-sm transition-all">
+                <div className="font-mono text-sm font-bold text-[#22C55E]">Pipedrive</div>
+                <div className="font-sans text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  Pipeline Sync · Disponível
                 </div>
               </div>
             </div>
@@ -1631,17 +1662,17 @@ export function Landing360({
             <div className="flex flex-col lg:flex-row items-center gap-10">
               <div className="lg:w-1/2 w-full space-y-4">
                 <div className="grid grid-cols-2 gap-3 font-mono text-xs">
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-center shadow-sm">
+                  <div className="p-4 rounded-xl bg-white dark:bg-[#0F172A] border border-[#00D4FF]/30 hover:border-[#00D4FF]/60 text-slate-700 dark:text-slate-200 text-center shadow-sm transition-all">
                     <span className="font-bold text-[#00D4FF] block mb-1">SDRs &amp; BDRs</span>
                     Fila organizada e dados enriquecidos na tela.
                   </div>
-                  <div className="p-4 rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-center shadow-sm">
+                  <div className="p-4 rounded-xl bg-white dark:bg-[#0F172A] border border-[#F59E0B]/30 hover:border-[#F59E0B]/60 text-slate-700 dark:text-slate-200 text-center shadow-sm transition-all">
                     <span className="font-bold text-[#F59E0B] block mb-1">Closers</span>
                     Histórico 360°, objeções e apoio do copiloto.
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-center shadow-sm">
+                <div className="p-4 rounded-xl bg-white dark:bg-[#0F172A] border border-[#FF2D9B]/30 hover:border-[#FF2D9B]/60 text-slate-700 dark:text-slate-200 text-center shadow-sm transition-all">
                   <span className="font-bold text-[#FF2D9B] block mb-1">
                     Diretoria &amp; Head de Vendas
                   </span>
@@ -1650,7 +1681,7 @@ export function Landing360({
               </div>
 
               <div className="lg:w-1/2 w-full">
-                <div className="section-card p-6 bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-[#00D4FF]/30 shadow-2xl">
+                <div className="section-card p-6 bg-white dark:bg-[#0F172A] border border-[#00D4FF]/35 hover:border-[#00D4FF]/70 shadow-2xl transition-all">
                   <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
                     <span className="font-mono text-xs font-bold text-[#00D4FF]">
                       BIRTH HUB 360° · COCKPIT
@@ -1712,9 +1743,7 @@ export function Landing360({
 
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold landing-title-gradient tracking-tight leading-tight text-center mx-auto flex items-center justify-center gap-3">
               <CtaSectionIcon size={40} />
-              <span>
-                Pronto para transformar sua operação comercial em um centro de comando inteligente?
-              </span>
+              <span>Pronto para colocar sua operação comercial sob comando?</span>
             </h2>
             <p className="landing-subtitle mt-4 text-base sm:text-lg max-w-2xl mx-auto text-center">
               Acesse a plataforma corporativa do Birth Hub 360° e conecte dados, equipe e execução
@@ -1749,27 +1778,15 @@ export function Landing360({
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-xs text-slate-300">
-              <a href="#problema" className="hover:text-[#00D4FF] transition-colors">
-                Problema
-              </a>
-              <a href="#plataforma" className="hover:text-[#00D4FF] transition-colors">
-                Plataforma
-              </a>
-              <a href="#pilares" className="hover:text-[#00D4FF] transition-colors">
-                8 Pilares
-              </a>
-              <a href="#fluxo" className="hover:text-[#00D4FF] transition-colors">
-                Fluxo
-              </a>
-              <a href="#ia" className="hover:text-[#00D4FF] transition-colors">
-                IA
-              </a>
-              <a href="#performance" className="hover:text-[#00D4FF] transition-colors">
-                Performance
-              </a>
-              <a href="#previsibilidade" className="hover:text-[#00D4FF] transition-colors">
-                Previsibilidade
-              </a>
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="hover:text-[#00D4FF] transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
             </div>
           </div>
 
@@ -2216,50 +2233,33 @@ export function Landing360({
 
           {/* Badges de Confiança */}
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div className="bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 flex items-center gap-2 p-2.5 rounded-xl">
-              <span className="w-2 h-2 rounded-full bg-[#00D4FF] shadow-[0_0_8px_#00D4FF] shrink-0" />
-              <div className="min-w-0">
-                <div className="font-mono text-[10px] font-bold text-[#00D4FF] truncate">
-                  AES-256
-                </div>
-                <div className="font-sans text-[9px] text-slate-500 dark:text-slate-400 truncate">
-                  Criptografado
-                </div>
-              </div>
-            </div>
-            <div className="bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 flex items-center gap-2 p-2.5 rounded-xl">
-              <span className="w-2 h-2 rounded-full bg-[#FF2D9B] shadow-[0_0_8px_#FF2D9B] shrink-0" />
-              <div className="min-w-0">
-                <div className="font-mono text-[10px] font-bold text-[#FF2D9B] truncate">
-                  SSO &amp; MFA
-                </div>
-                <div className="font-sans text-[9px] text-slate-500 dark:text-slate-400 truncate">
-                  Autenticação
-                </div>
-              </div>
-            </div>
-            <div className="bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 flex items-center gap-2 p-2.5 rounded-xl">
-              <span className="w-2 h-2 rounded-full bg-[#F59E0B] shadow-[0_0_8px_#F59E0B] shrink-0" />
-              <div className="min-w-0">
-                <div className="font-mono text-[10px] font-bold text-[#F59E0B] truncate">
-                  LGPD/GDPR
-                </div>
-                <div className="font-sans text-[9px] text-slate-500 dark:text-slate-400 truncate">
-                  Conformidade
+            {[
+              { color: '#00D4FF', title: 'AES-256', sub: 'Criptografado' },
+              { color: '#FF2D9B', title: 'SSO & MFA', sub: 'Autenticação' },
+              { color: '#F59E0B', title: 'LGPD/GDPR', sub: 'Conformidade' },
+              { color: '#00D4FF', title: '99.99%', sub: 'Uptime SLA' },
+            ].map((b) => (
+              <div
+                key={b.title}
+                className="bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 flex items-center gap-2 p-2.5 rounded-xl"
+              >
+                <span
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: b.color, boxShadow: `0 0 8px ${b.color}` }}
+                />
+                <div className="min-w-0">
+                  <div
+                    className="font-mono text-[10px] font-bold truncate"
+                    style={{ color: b.color }}
+                  >
+                    {b.title}
+                  </div>
+                  <div className="font-sans text-[9px] text-slate-500 dark:text-slate-400 truncate">
+                    {b.sub}
+                  </div>
                 </div>
               </div>
-            </div>
-            <div className="bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 flex items-center gap-2 p-2.5 rounded-xl">
-              <span className="w-2 h-2 rounded-full bg-[#00D4FF] shadow-[0_0_8px_#00D4FF] shrink-0" />
-              <div className="min-w-0">
-                <div className="font-mono text-[10px] font-bold text-[#00D4FF] truncate">
-                  99.99%
-                </div>
-                <div className="font-sans text-[9px] text-slate-500 dark:text-slate-400 truncate">
-                  Uptime SLA
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
